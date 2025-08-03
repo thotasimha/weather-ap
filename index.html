@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Weather App</title>
+        <link href="https://fonts.googleapis.com/css2?family=Poppins&display=swap" rel="stylesheet">
+        <link rel="stylesheet" href="style.css">
+    </head>
+    <body>
+        <div class="main">
+            <div class="contianer">
+                <h1>Weather App</h1>
+                <form action="">
+                    <input type="text" class="search" placeholder="Enter a Valid city Name"> 
+                    <button class="submit">
+                        submit
+                    </button>
+                </form>
+                <div class="card" style="display:none ;">
+                </div>
+            </div>
+        </div>
+        <script>
+            let api={
+                key:"46fe03755b82f0733fc96791d4223318",
+            }
+             
+            
+            let input = document.querySelector(".search");
+            let but =  document.querySelector(".submit");
+            let card =  document.querySelector(".card");
+            
+            but.addEventListener("click", async () => {
+                event.preventDefault();
+                const city = input.value;
+
+                if(city){
+                    try{
+                        const data = await getData(city);
+                        display(data);
+                    }
+                    catch(error){
+                        console.log(error);
+                        errorDisplay(error);
+                    }
+                }
+                else{
+                    card.style.display="flex";
+                    card.textContent ="Enter city..";
+                    // const dont = document.createElement('p');
+                    // dont.textContent ="Enter city name";
+                    // console.log(card);
+                }
+            })
+            
+            async function getData(city){
+                const d = await fetch(`https://api.openweathermap.org/data/2.5/weather?q=${city}&appid=${api.key}`)
+                if(!d.ok){
+                    throw new Error ("Unable to fetch details...") ;
+                }
+                return await d.json();
+            }
+            
+            function display(data){
+                const  {name:cit, 
+                        main:{temp,humidity}, 
+                        weather:[{description, icon}]} = data;
+                    
+                card.textContent = "";
+                card.style.display="flex";
+                console.log(data);
+                const cityName = document.createElement('p');
+                const tempDis = document.createElement('p');
+                const hum = document.createElement('p');
+                const Description = document.createElement('p');
+                const weatherDis = document.createElement('p');
+                
+                cityName.textContent = cit;
+                tempDis.textContent = `Temp: ${(temp-273.15).toFixed(2)}°C`;
+                hum.textContent = `Humidity: ${humidity}%`;
+                Description.textContent = description;
+                weatherDis.textContent = getEmoji(description);
+                
+                card.classList.add("display");
+                weatherDis.classList.add("weatherDis");
+                cityName.classList.add("cityName");
+                console.log(weatherDis);
+                card.appendChild(cityName);
+                card.appendChild(tempDis);
+                card.appendChild(hum);
+                card.appendChild(Description);
+                card.appendChild(weatherDis);
+            }
+            
+            function getEmoji(description) {
+                 description = description.toLowerCase();
+
+                // ☀️ Sun and clear
+                if (description.includes("clear sky")) return "☀️";
+                if (description.includes("sunny")) return "☀️";
+
+                // 🌤️ Few clouds
+                if (description.includes("few clouds")) return "🌤️";
+
+                // ⛅ Scattered clouds
+                if (description.includes("scattered clouds")) return "⛅";
+
+                // 🌥️ Broken clouds
+                if (description.includes("broken clouds")) return "🌥️";
+
+                // ☁️ Overcast
+                if (description.includes("overcast clouds") || description.includes("cloudy")) return "☁️";
+
+                // 🌫️ Mist, Fog, Haze, Smoke
+                if (
+                    description.includes("mist") ||
+                    description.includes("fog") ||
+                    description.includes("haze") ||
+                    description.includes("smoke")
+                ) return "🌫️";
+
+                // 🌧️ Rain (general)
+                if (
+                    description.includes("rain") &&
+                    !description.includes("light") &&
+                    !description.includes("shower") &&
+                    !description.includes("heavy")
+                ) return "🌧️";
+
+                // 🌦️ Light rain or rain with sun
+                if (description.includes("light rain") || description.includes("shower rain")) return "🌦️";
+
+                // 🌧️ Heavy rain
+                if (description.includes("heavy rain") || description.includes("very heavy rain")) return "🌧️";
+
+                // ⛈️ Thunderstorm
+                if (description.includes("thunderstorm")) return "⛈️";
+
+                // 🌨️ Snow
+                if (description.includes("snow") || description.includes("sleet")) return "🌨️";
+
+                // 🌪️ Tornado
+                if (description.includes("tornado")) return "🌪️";
+
+                // 🌬️ Wind
+                if (description.includes("wind")) return "🌬️";
+
+                // 🌀 Cyclone, storm
+                if (description.includes("cyclone") || description.includes("storm")) return "🌀";
+
+                // 🥵 Hot
+                if (description.includes("hot") || description.includes("heat")) return "🥵";
+
+                // 🥶 Cold
+                if (description.includes("cold") || description.includes("freezing")) return "🥶";
+
+                // 🌈 Default / unknown / nice weather
+                return "🌈"; // default/ default emoji for unknown codes
+            }
+            function errorDisplay(error){
+                const err = document.createElement('p');
+                card.textContent = "";
+                card.style.display="flex";
+                err.textContent=error;
+                card.appendChild(err);
+                console.log(err)
+            }
+        </script>
+    </body>
+</html>

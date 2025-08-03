@@ -1,0 +1,50 @@
+body{
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Poppins',sans-serif;
+}
+form{
+    display: flex;
+    gap: 10px;
+    justify-content: space-between;
+}
+.display{
+    flex-direction: column;
+    
+    align-items: center;
+    background:linear-gradient(180deg,rgb(136, 136, 227),rgb(255, 215, 142));
+    padding: 20px;
+    margin-top: 20px;
+    border-radius: 20px;
+}
+.main{
+    display: flex;
+    align-items: center;
+}
+input{
+    height: 20px;
+    padding: 5px;
+
+    width: 155px;
+    font-size: 15px;
+}
+button{
+    width: 60px;
+    height: 35px;
+    background-color: rgb(99, 211, 99);
+    border: none;
+    border-radius: 20px;
+}
+h1{
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+.weatherDis{
+   font-size:40px;
+}
+.cityName{
+    font-size: 30px;
+    font-weight:bold;
+}
